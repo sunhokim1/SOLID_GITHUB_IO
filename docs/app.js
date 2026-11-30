@@ -51,16 +51,71 @@ function inline(node, text) {
   }
 }
 
+function tableCells(line) {
+  const cells = line.trim().split(/(?<!\\)\|/);
+  if (cells[0] === '') cells.shift();
+  if (cells.at(-1) === '') cells.pop();
+  return cells.map((cell) => cell.trim().replaceAll('\\|', '|'));
+}
+
+function markdownTable(lines, start) {
+  const divider = lines[start + 1];
+  if (!lines[start].includes('|') || !divider || !/^[\s|:-]+$/.test(divider)) return null;
+  const headers = tableCells(lines[start]);
+  const markers = tableCells(divider);
+  if (!headers.length || markers.length !== headers.length || !markers.every((cell) => /^:?-+:?$/.test(cell))) return null;
+
+  const alignments = markers.map((marker) => marker.endsWith(':')
+    ? (marker.startsWith(':') ? 'center' : 'right') : '');
+  const table = element('table');
+  const head = element('thead');
+  const body = element('tbody');
+
+  function row(values, tag) {
+    const tr = element('tr');
+    headers.forEach((_, index) => {
+      const cell = element(tag);
+      if (tag === 'th') cell.scope = 'col';
+      if (alignments[index]) cell.style.textAlign = alignments[index];
+      inline(cell, values[index] ?? '');
+      tr.append(cell);
+    });
+    return tr;
+  }
+
+  head.append(row(headers, 'th'));
+  let end = start + 2;
+  while (end < lines.length && /(?<!\\)\|/.test(lines[end])
+    && !/^\s*(?:#{1,6}\s|>|- |\* |\d+\. |```)/.test(lines[end])) {
+    body.append(row(tableCells(lines[end]), 'td'));
+    end += 1;
+  }
+  table.append(head, body);
+  const wrapper = element('div', '', 'table-scroll');
+  wrapper.tabIndex = 0;
+  wrapper.append(table);
+  return { wrapper, end };
+}
+
 function markdown(body) {
   const output = element('div', '', 'prose');
   const lines = body.replaceAll('\r\n', '\n').split('\n');
   let paragraph;
   let list;
   let code;
-  for (const line of lines) {
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
     if (code) {
       if (/^```\s*$/.test(line)) code = undefined;
       else code.append(line + '\n');
+      continue;
+    }
+    const table = /^(?:```|#{1,5}\s|> |[-*] |\d+\. )/.test(line) ? null : markdownTable(lines, index);
+    if (table) {
+      output.append(table.wrapper);
+      paragraph = undefined;
+      list = undefined;
+      index = table.end - 1;
       continue;
     }
     const heading = line.match(/^(#{1,5})\s+(.+)$/);

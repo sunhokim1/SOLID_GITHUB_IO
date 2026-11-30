@@ -93,3 +93,10 @@
 
 .sidebar .category-group > .category-menu { min-width: 0; }
 .sidebar #technology-menu .category-group { grid-template-columns: minmax(0, 1fr); }
+
+.prose .table-scroll { max-width: 100%; margin-block: 1.25rem; overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; line-height: 1.55; }
+.prose th, .prose td { padding: .65rem .8rem; border: 1px solid var(--line); text-align: left; }
+.prose th { background: #e5f2fc; }
+.prose tbody tr:nth-child(even) { background: var(--paper); }
+.prose .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
