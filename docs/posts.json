@@ -1,5 +1,15 @@
 [
   {
+    "id": "68ff2cf8-5a69-4712-b441-eb64e1b59916",
+    "title": "Jetsom-STM32 TCP 연결 실패",
+    "category": "트러블 슈팅",
+    "tags": [],
+    "summary": "",
+    "body": "이슈 : /dev/solid0을 읽거나 마운트할 때 Input/output error가 발생했다. Jetson 브리지에서는 No route to host가 출력\n\n원인 : STM32 펌웨어의 IP가 192.168.50.2였는데, 브리지는 이전 실험 주소 10.10.15.45로 접속하고 있음. 이후에도 Jetson이 192.168.50.2로 가는 패킷을 공유기 기본 경로로 보내는 상태를 확인\n\n조치 및 결과 : Jetson이 같은 대역의 192.168.50.44에서 STM32에 도달하도록 설정하고, 브리지의 접속 주소를 192.168.50.2:5000으로 맞춤. TCP 직접 요청에서 성공 응답을 받았고, /dev/solid0에서도 2 KiB 읽기에 성공\n\n실패 당시\n```TCP transaction: No route to host\ndd: error reading '/dev/solid0': Input/output error\n```\n\n경로 확인 전후\n```192.168.50.2 via 10.10.15.254 dev eno1 src 10.10.15.44 uid 1000\n192.168.50.2 dev eno1 src 192.168.50.44 uid 1000\n```\n\n복구 확인\n```07 00 00 00\nPASS: /dev/solid0 첫 2 KiB 읽기 성공\n```",
+    "created": "2026-12-04T07:30:18.069Z",
+    "updated": "2026-12-04T07:30:18.069Z"
+  },
+  {
     "id": "27820c82-6957-4c3a-9591-decd6b7d4e2d",
     "title": "리눅스 시연 명령어",
     "category": "리눅스 시연 명령어",
@@ -278,13 +288,13 @@
     "updated": "2026-11-20T02:47:33.225Z"
   },
   {
-    "id": "68ff2cf8-5a69-4712-b441-eb64e1b59916",
-    "title": "Jetsom-STM32 TCP 연결 실패",
-    "category": "트러블 슈팅",
+    "id": "a75ecf4c-7c14-4f59-9b9c-165fd8c09c9b",
+    "title": "26년 12월 02일 개발일지",
+    "category": "개발일지 › Linux",
     "tags": [],
     "summary": "",
-    "body": "이슈 : /dev/solid0을 읽거나 마운트할 때 Input/output error가 발생했다. Jetson 브리지에서는 No route to host가 출력\n\n원인 : STM32 펌웨어의 IP가 192.168.50.2였는데, 브리지는 이전 실험 주소 10.10.15.45로 접속하고 있음. 이후에도 Jetson이 192.168.50.2로 가는 패킷을 공유기 기본 경로로 보내는 상태를 확인\n\n조치 및 결과 : Jetson이 같은 대역의 192.168.50.44에서 STM32에 도달하도록 설정하고, 브리지의 접속 주소를 192.168.50.2:5000으로 맞춤. TCP 직접 요청에서 성공 응답을 받았고, /dev/solid0에서도 2 KiB 읽기에 성공\n\n실패 당시\n```TCP transaction: No route to host\ndd: error reading '/dev/solid0': Input/output error\n```\n\n경로 확인 전후\n```192.168.50.2 via 10.10.15.254 dev eno1 src 10.10.15.44 uid 1000\n192.168.50.2 dev eno1 src 192.168.50.44 uid 1000\n```\n\n복구 확인\n```07 00 00 00\nPASS: /dev/solid0 첫 2 KiB 읽기 성공\n```",
-    "created": "2026-12-04T07:30:18.069Z",
-    "updated": "2026-12-04T07:30:18.069Z"
+    "body": "한 일 : 팀 develop의 main.c와 Makefile을 기준으로 STM32 부팅, TCP 요청 차리, HIL / FTL 호출 흐름 확인\nTCP READ 통합 소스 정리 후 ARM용 ELF 빌드와 링크 확인\n\n문제 및 결과 : Jetson 브리지가 이전 STM32 IP로 연결을 시도해 No route to host 발생. STM32 부팅 로그에서 실제 주소 192.168.50.2와 TCP포트 5000을 확인해 접속설정",
+    "created": "2026-12-04T07:34:05.205Z",
+    "updated": "2026-12-04T07:34:05.205Z"
   }
 ]
