@@ -1,5 +1,15 @@
 [
   {
+    "id": "a75ecf4c-7c14-4f59-9b9c-165fd8c09c9b",
+    "title": "26년 12월 02일 개발일지",
+    "category": "개발일지 › Linux",
+    "tags": [],
+    "summary": "",
+    "body": "한 일 : 팀 develop의 main.c와 Makefile을 기준으로 STM32 부팅, TCP 요청 차리, HIL / FTL 호출 흐름 확인\nTCP READ 통합 소스 정리 후 ARM용 ELF 빌드와 링크 확인\n\n문제 및 결과 : Jetson 브리지가 이전 STM32 IP로 연결을 시도해 No route to host 발생. STM32 부팅 로그에서 실제 주소 192.168.50.2와 TCP포트 5000을 확인해 접속설정",
+    "created": "2026-12-04T07:34:05.205Z",
+    "updated": "2026-12-04T07:34:05.205Z"
+  },
+  {
     "id": "68ff2cf8-5a69-4712-b441-eb64e1b59916",
     "title": "Jetsom-STM32 TCP 연결 실패",
     "category": "트러블 슈팅",
@@ -288,13 +298,13 @@
     "updated": "2026-11-20T02:47:33.225Z"
   },
   {
-    "id": "a75ecf4c-7c14-4f59-9b9c-165fd8c09c9b",
-    "title": "26년 12월 02일 개발일지",
+    "id": "39d75b0b-a265-4683-a7fe-c3f9c7e7529d",
+    "title": "26년 12월 03일 개발일지",
     "category": "개발일지 › Linux",
     "tags": [],
     "summary": "",
-    "body": "한 일 : 팀 develop의 main.c와 Makefile을 기준으로 STM32 부팅, TCP 요청 차리, HIL / FTL 호출 흐름 확인\nTCP READ 통합 소스 정리 후 ARM용 ELF 빌드와 링크 확인\n\n문제 및 결과 : Jetson 브리지가 이전 STM32 IP로 연결을 시도해 No route to host 발생. STM32 부팅 로그에서 실제 주소 192.168.50.2와 TCP포트 5000을 확인해 접속설정",
-    "created": "2026-12-04T07:34:05.205Z",
-    "updated": "2026-12-04T07:34:05.205Z"
+    "body": "한 일: Jetson의 /dev/solid0에서 LBA 2에 2 KiB를 쓰고 다시 읽어 원본과 비교했다. TCP FLUSH와 커널 fsync() 경로를 확인\n\n결과 : STM32 재부팅 후에도 원본 일치. 8 KiB 읽기는 TCP 명령 한 건(blocks=4, nlb=3)으로 처리됐고, 2 KiB씩 따로 읽은 결과와 일치. ext2에 복사한 64 KiB 파일도 재마운트와 STM32 재부팅 후 원본과 일치.",
+    "created": "2026-12-04T07:35:15.269Z",
+    "updated": "2026-12-04T07:35:15.269Z"
   }
 ]
